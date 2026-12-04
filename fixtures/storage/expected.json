@@ -1,0 +1,17 @@
+{
+  "package": "dev.apkreplay.storage",
+  "activity": "dev.apkreplay.storage.StorageActivity",
+  "dexVersion": "035",
+  "scenario": [
+    { "action": "launch", "label": "Count: 0", "pending": 0 },
+    { "action": "tap", "label": "Count: 0", "pending": 1 },
+    { "action": "advance", "ms": 3999, "label": "Count: 0", "pending": 1 },
+    { "action": "advance", "ms": 1, "label": "Count: 1", "pending": 0 },
+    { "action": "tap", "label": "Count: 1", "pending": 1 },
+    { "action": "launch", "label": "Count: 1", "pending": 0 },
+    { "action": "advance", "ms": 4000, "label": "Count: 1", "pending": 0 },
+    { "action": "tap", "label": "Count: 1", "pending": 1 },
+    { "action": "advance", "ms": 4000, "label": "Count: 2", "pending": 0 },
+    { "action": "launch", "label": "Count: 2", "pending": 0 }
+  ]
+}

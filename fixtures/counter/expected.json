@@ -1,0 +1,12 @@
+{
+  "package": "dev.apkreplay",
+  "activity": "dev.apkreplay.CounterActivity",
+  "dexVersion": "035",
+  "staticProbe": 15,
+  "scenario": [
+    { "action": "launch", "label": "Count: 0" },
+    { "action": "tap", "label": "Count: 1" },
+    { "action": "tap", "label": "Count: 2" },
+    { "action": "launch", "label": "Count: 0" }
+  ]
+}
