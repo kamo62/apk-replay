@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>APK Replay</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <main>
+    <header class="heading">
+      <h1>APK Replay</h1>
+      <p>Run a supported Android APK locally and inspect what its code does.</p>
+    </header>
+
+    <section class="toolbar" aria-label="APK and playback controls">
+      <div class="controls">
+        <button id="storage" type="button">Load scheduled storage APK</button>
+        <button id="counter" type="button">Load counter APK</button>
+        <label for="file">Choose an APK</label>
+        <input id="file" type="file" accept=".apk,application/vnd.android.package-archive">
+        <button id="probe" type="button" disabled>Run DEX probe</button>
+        <button id="launch" type="button" disabled>Launch activity</button>
+      </div>
+      <p id="status" role="status">Starting the Rust engine…</p>
+    </section>
+
+    <div class="panels">
+      <section class="device" aria-labelledby="device-title">
+        <h2 id="device-title">App view</h2>
+        <div id="views" class="screen">
+          <p class="placeholder">The app view appears after launch.</p>
+        </div>
+        <section class="clock" aria-labelledby="clock-title">
+          <h2 id="clock-title">Virtual device</h2>
+          <p id="clock-status" role="status">Launch an activity to advance time.</p>
+          <form id="advance-form" class="controls">
+            <label for="delta">Milliseconds</label>
+            <input id="delta" type="number" min="1" max="60000" step="1" value="4000" disabled required>
+            <button id="advance" type="submit" disabled>Advance</button>
+          </form>
+          <div class="controls">
+            <button id="save" type="button" disabled>Save checkpoint</button>
+            <button id="restore" type="button" disabled>Restore checkpoint</button>
+          </div>
+        </section>
+      </section>
+
+      <section class="inspection" aria-labelledby="trace-title">
+        <h2 id="trace-title">Execution trace</h2>
+        <dl id="package" hidden>
+          <dt>Package</dt>
+          <dd id="package-name"></dd>
+          <dt>Launcher</dt>
+          <dd id="activity"></dd>
+          <dt>DEX version</dt>
+          <dd id="dex"></dd>
+          <dt>Probe result</dt>
+          <dd id="result">Waiting to run</dd>
+        </dl>
+        <ol id="trace" aria-live="polite"></ol>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
